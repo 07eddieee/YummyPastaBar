@@ -1,0 +1,358 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fafafa;
+    color: #292929;
+    line-height: 1.6;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: white;
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #292929;
+}
+
+.logo span {
+    color: #f47b35;
+}
+
+.dashboard-container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 25px;
+}
+
+.subtitle {
+    color: #f47b35;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.dashboard-container h1 {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+#role-description {
+    color: #777;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 25px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+}
+
+.dashboard-card h2 {
+    margin-bottom: 15px;
+}
+
+.dashboard-card p {
+    color: #666;
+}
+
+.dashboard-card .primary-button {
+    display: inline-block;
+    background: #f47b35;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 25px;
+    text-decoration: none;
+}
+
+.schedule-section {
+    margin-top: 40px;
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+}
+
+.schedule-heading {
+    margin-bottom: 25px;
+}
+
+.schedule-heading h2 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.schedule-heading p:last-child {
+    color: #777;
+}
+
+.schedule-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.schedule-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.schedule-table th {
+    background: #fff4e8;
+    color: #292929;
+    padding: 15px 10px;
+    font-size: 13px;
+}
+
+.schedule-table td {
+    padding: 15px 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+.schedule-table td:first-child {
+    font-weight: bold;
+    text-align: left;
+}
+
+.schedule-table td:nth-child(2) {
+    color: #777;
+}
+
+.shift {
+    display: inline-block;
+    background: #fff0e3;
+    color: #d95d20;
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.day-off {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.schedule-legend {
+    display: flex;
+    gap: 20px;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #666;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.legend-dot.working {
+    background: #f47b35;
+}
+
+.legend-dot.free {
+    background: #ccc;
+}
+
+.logout-button {
+    background: #c83d2d;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 25px;
+}
+
+.logout-button:hover {
+    background: #a82d21;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .dashboard-container {
+        margin: 25px auto;
+        padding: 15px;
+    }
+
+    .dashboard-container h1 {
+        font-size: 27px;
+    }
+
+    .schedule-section {
+        padding: 15px;
+    }
+
+    .schedule-heading h2 {
+        font-size: 25px;
+    }
+}
+
+.order-card {
+    background: #fff4e8;
+    border-radius: 15px;
+    padding: 22px;
+    margin-top: 20px;
+    border: 1px solid #f3dfca;
+}
+
+.order-card h3 {
+    color: #f47b35;
+    margin-bottom: 10px;
+}
+
+.order-card p {
+    margin: 8px 0;
+}
+
+.order-card ul {
+    padding-left: 22px;
+    margin: 10px 0;
+}
+
+.order-button {
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: #f47b35;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.order-button:hover {
+    background: #d95d20;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.stat-card {
+    background: #fff4e8;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.stat-card h4 {
+    color: #f47b35;
+    font-size: 28px;
+}
+
+@media (max-width: 768px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.availability-card {
+    background: #fff4e8;
+    border: 1px solid #f3dfca;
+    border-radius: 15px;
+    padding: 22px;
+    margin: 20px 0;
+}
+
+.availability-card h3,
+.availability-card h4 {
+    color: #f47b35;
+    margin-bottom: 15px;
+}
+
+.availability-row {
+    display: grid;
+    grid-template-columns: 120px 1fr 2fr;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    padding: 12px;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+.availability-day {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.availability-day small {
+    color: #777;
+}
+
+.availability-row select,
+.availability-row input,
+#fixed-reason {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+.availability-times {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.availability-times input:disabled {
+    background: #eee;
+}
+
+.fixed-day-option {
+    display: block;
+    margin: 12px 0;
+}
+
+.fixed-day-option input {
+    margin-right: 8px;
+}
+
+#fixed-reason {
+    margin: 10px 0 20px;
+}
+
+#availability-message {
+    margin-top: 15px;
+    color: #269b52;
+    font-weight: bold;
+}
+
+@media (max-width: 700px) {
+    .availability-row {
+        grid-template-columns: 1fr;
+    }
+
+    .availability-times {
+        flex-wrap: wrap;
+    }
+}

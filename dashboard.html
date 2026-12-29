@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Yummy Pasta</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="js/dashboard.js" defer></script>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            Yummy<span>Pasta.</span>
+        </a>
+
+        <span>Medewerkers dashboard</span>
+    </header>
+
+    <main class="dashboard-container">
+
+        <p class="subtitle">YUMMY PASTA ACCOUNT</p>
+
+        <h1 id="welcome-message">Welkom!</h1>
+        <p id="role-description"></p>
+
+        <!-- Dashboard inhoud -->
+        <section class="dashboard-card">
+            <h2>Mijn dashboard</h2>
+
+            <div id="dashboard-content">
+                Dashboard wordt geladen...
+            </div>
+        </section>
+
+        <!-- Rooster -->
+        <section class="schedule-section">
+
+            <div class="schedule-heading">
+                <div>
+                    <p class="subtitle">PERSONEELSPLANNING</p>
+                    <h2>Werkrooster</h2>
+                    <p>Bekijk wie wanneer werkt bij Yummy Pasta.</p>
+                </div>
+            </div>
+
+            <div class="schedule-table-container">
+
+                <table class="schedule-table">
+
+                    <thead>
+                        <tr>
+                            <th>Medewerker</th>
+                            <th>Functie</th>
+                            <th>Ma</th>
+                            <th>Di</th>
+                            <th>Wo</th>
+                            <th>Do</th>
+                            <th>Vr</th>
+                            <th>Za</th>
+                            <th>Zo</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="schedule-body">
+                        <!-- JavaScript vult het rooster -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="schedule-legend">
+                <span><i class="legend-dot working"></i> Werkt</span>
+                <span><i class="legend-dot free"></i> Vrij</span>
+            </div>
+
+        </section>
+
+        <button id="logout-button" class="logout-button">
+            Uitloggen
+        </button>
+
+    </main>
+
+</body>
+</html>

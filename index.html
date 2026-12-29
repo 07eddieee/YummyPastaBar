@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yummy Pasta | Fresh Pasta</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo">Yummy<span>Pasta.</span></a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#about">Over ons</a>
+            <a href="#winkelmandje">Winkelmandje</a>
+        </nav>
+
+        <a href="login.html" class="login-button">Inloggen</a>
+    </header>
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="subtitle">FRESH PASTA, FRESH VIBES</p>
+
+            <h1>
+                Good pasta.<br>
+                <span>Good mood.</span>
+            </h1>
+
+            <p>
+                Ontdek de lekkerste verse pasta's,
+                gemaakt met liefde en de beste ingrediënten.
+            </p>
+
+            <a href="#menu" class="primary-button">Bekijk ons menu</a>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=900" alt="Heerlijke verse pasta">
+        </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+
+        <div class="section-heading">
+            <p class="subtitle">ONZE FAVORIETEN</p>
+            <h2>Ontdek ons menu</h2>
+            <p>Onze favoriete pasta's, vers voor jou bereid.</p>
+        </div>
+
+        <div class="menu-grid">
+
+            <article class="food-card">
+                <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600" alt="Pasta Carbonara">
+
+                <div class="food-info">
+                    <h3>Spaghetti Carbonara</h3>
+
+                    <p>
+                        Romige saus, spek, kaas en zwarte peper.
+                    </p>
+
+                    <div class="food-bottom">
+                        <span>€ 12,50</span>
+
+                        <button class="add-button" type="button" data-food="Spaghetti Carbonara" data-price="12.50">
+                            +
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="food-card">
+                <img src="https://images.unsplash.com/photo-1556761223-4c4282c73f77?w=600" alt="Penne pasta">
+
+                <div class="food-info">
+                    <h3>Penne Arrabbiata</h3>
+
+                    <p>
+                        Pittige tomatensaus met knoflook en kruiden.
+                    </p>
+
+                    <div class="food-bottom">
+                        <span>€ 10,50</span>
+
+                        <button class="add-button" type="button" data-food="Penne Arrabbiata" data-price="10.50">
+                            +
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="food-card">
+                <img src="https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=600" alt="Pasta pesto">
+
+                <div class="food-info">
+                    <h3>Pasta Pesto</h3>
+
+                    <p>
+                        Verse pesto, Parmezaanse kaas en basilicum.
+                    </p>
+
+                    <div class="food-bottom">
+                        <span>€ 11,50</span>
+
+                        <button class="add-button" type="button" data-food="Pasta Pesto" data-price="11.50">
+                            +
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <p id="menu-message" class="menu-message"></p>
+        <div class="cart-section" id="winkelmandje">
+            <h2>Jouw winkelmandje</h2>
+
+            <p id="opening-status"></p>
+
+            <div id="cart-items">
+                <p>Je winkelmandje is nog leeg.</p>
+            </div>
+
+            <div class="cart-total">
+                <strong>Totaal:</strong>
+                <span id="cart-total">€ 0,00</span>
+            </div>
+            <div class="cart-buttons">
+                <button id="clear-cart" type="button">
+                    Winkelmandje legen
+                </button>
+
+                <button id="checkout-button" type="button">
+                    Bestelling plaatsen
+                </button>
+            </div>
+
+            <p id="order-message"></p>
+
+        </div>
+
+    </section>
+
+    <section class="about-section" id="about">
+        <div>
+            <p class="subtitle">OVER YUMMY PASTA</p>
+
+            <h2>Fresh food, happy people.</h2>
+
+            <p>
+                Bij Yummy Pasta geloven we dat lekker eten
+                iedereen blij maakt. Daarom bereiden we
+                heerlijke pasta's met verse ingrediënten.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <h2>Yummy Pasta.</h2>
+
+        <p>Fresh pasta. Good vibes.</p>
+    </footer>
+
+</body>
+
+</html>
