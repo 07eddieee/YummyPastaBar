@@ -199,6 +199,18 @@ a {
     background: #d95d20;
 }
 
+.add-button:disabled {
+    background: #999;
+    cursor: not-allowed;
+}
+
+.stock-status {
+    color: #a82d21 !important;
+    font-weight: bold;
+    min-height: 1.5em;
+    margin-top: 8px;
+}
+
 .menu-message {
     text-align: center;
     margin-top: 25px;
@@ -400,9 +412,6 @@ footer p {
 #opening-status.closed {
     color: #d93025;
 }
-
-/* Uitgeschakelde bestelknop */
-
 #checkout-button:disabled {
     background: #999;
     cursor: not-allowed;

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -8,6 +7,9 @@
     <title>Dashboard | Yummy Pasta</title>
 
     <link rel="stylesheet" href="css/dashboard.css">
+    <script src="js/inventory.js" defer></script>
+    <script src="js/admin-inventory.js" defer></script>
+    <script src="js/business-hours.js" defer></script>
     <script src="js/dashboard.js" defer></script>
 </head>
 <body>
@@ -17,7 +19,7 @@
             Yummy<span>Pasta.</span>
         </a>
 
-        <span>Medewerkers dashboard</span>
+        <span id="dashboard-title">Medewerkers dashboard</span>
     </header>
 
     <main class="dashboard-container">
@@ -27,7 +29,6 @@
         <h1 id="welcome-message">Welkom!</h1>
         <p id="role-description"></p>
 
-        <!-- Dashboard inhoud -->
         <section class="dashboard-card">
             <h2>Mijn dashboard</h2>
 
@@ -36,47 +37,17 @@
             </div>
         </section>
 
-        <!-- Rooster -->
         <section class="schedule-section">
 
             <div class="schedule-heading">
                 <div>
                     <p class="subtitle">PERSONEELSPLANNING</p>
                     <h2>Werkrooster</h2>
-                    <p>Bekijk wie wanneer werkt bij Yummy Pasta.</p>
+                    <p>Rooster op basis van beschikbaarheid en bestellingen van vorige week.</p>
                 </div>
             </div>
 
-            <div class="schedule-table-container">
-
-                <table class="schedule-table">
-
-                    <thead>
-                        <tr>
-                            <th>Medewerker</th>
-                            <th>Functie</th>
-                            <th>Ma</th>
-                            <th>Di</th>
-                            <th>Wo</th>
-                            <th>Do</th>
-                            <th>Vr</th>
-                            <th>Za</th>
-                            <th>Zo</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="schedule-body">
-                        <!-- JavaScript vult het rooster -->
-                    </tbody>
-
-                </table>
-
-            </div>
-
-            <div class="schedule-legend">
-                <span><i class="legend-dot working"></i> Werkt</span>
-                <span><i class="legend-dot free"></i> Vrij</span>
-            </div>
+            <div id="schedule-body" aria-live="polite"></div>
 
         </section>
 

@@ -1,29 +1,5 @@
-const openingHours = {
-    0: null,
-    1: { open: "12:00", close: "22:00" },
-    2: { open: "12:00", close: "22:00" },
-    3: { open: "12:00", close: "22:00" },
-    4: { open: "12:00", close: "22:00" },
-    5: { open: "12:00", close: "22:00" },
-    6: { open: "14:00", close: "23:00" }
-};
-
-function isRestaurantOpen() {
-    const now = new Date();
-    const hours = openingHours[now.getDay()];
-
-    if (!hours) return false;
-
-    const currentTime = now.getHours() * 60 + now.getMinutes();
-
-    const [openHour, openMinute] = hours.open.split(":").map(Number);
-    const [closeHour, closeMinute] = hours.close.split(":").map(Number);
-
-    const openTime = openHour * 60 + openMinute;
-    const closeTime = closeHour * 60 + closeMinute;
-
-    return currentTime >= openTime && currentTime < closeTime;
-}
+let holidayCalendarReady = false;
+let holidayCalendarError = null;
 
 function updateOpeningStatus() {
     const status = document.getElementById("opening-status");
@@ -31,24 +7,57 @@ function updateOpeningStatus() {
 
     if (!status || !checkoutButton) return;
 
-    if (isRestaurantOpen()) {
-        status.textContent = "We zijn open! Je kunt nu bestellen.";
-        status.classList.remove("closed");
-        status.classList.add("open");
-
-        checkoutButton.disabled = false;
-        checkoutButton.textContent = "Bestelling plaatsen";
-    } else {
-        status.textContent = "We zijn momenteel gesloten. Bestellen is niet mogelijk.";
+    if (!holidayCalendarReady) {
+        status.textContent = holidayCalendarError
+            ? `Feestdagen ophalen is niet gelukt: ${holidayCalendarError.message}`
+            : "Openingstijden en feestdagen controleren...";
         status.classList.remove("open");
         status.classList.add("closed");
-
         checkoutButton.disabled = true;
-        checkoutButton.textContent = "Momenteel gesloten";
+        checkoutButton.textContent = "Openingstijden controleren";
+        return;
+    }
+
+    try {
+        const now = new Date();
+        const schedule = window.YummyBusinessHours.getScheduleForDate(now);
+        if (window.YummyBusinessHours.isOpenAt(now)) {
+            status.textContent = "We zijn open! Je kunt nu bestellen.";
+            status.classList.remove("closed");
+            status.classList.add("open");
+
+            checkoutButton.disabled = false;
+            checkoutButton.textContent = "Bestelling plaatsen";
+        } else {
+            status.textContent = schedule.pending
+                ? `Vandaag is ${schedule.name}. De eigenaar heeft de openingstijden nog niet ingesteld; bestellen is niet mogelijk.`
+                : schedule.reason
+                    ? `${schedule.reason} Bestellen is niet mogelijk.`
+                    : "We zijn momenteel gesloten. Bestellen is niet mogelijk.";
+            status.classList.remove("open");
+            status.classList.add("closed");
+
+            checkoutButton.disabled = true;
+            checkoutButton.textContent = "Momenteel gesloten";
+        }
+    } catch (error) {
+        status.textContent = `Openingstijden controleren is niet gelukt: ${error.message}`;
+        status.classList.remove("open");
+        status.classList.add("closed");
+        checkoutButton.disabled = true;
+        checkoutButton.textContent = "Openingstijden niet beschikbaar";
     }
 }
 
-updateOpeningStatus();
+window.YummyBusinessHours.loadHolidayCalendar().then(() => {
+    holidayCalendarReady = true;
+    holidayCalendarError = null;
+    updateOpeningStatus();
+}).catch(error => {
+    holidayCalendarError = error;
+    updateOpeningStatus();
+});
+
 setInterval(updateOpeningStatus, 60000);
 
 let cart = JSON.parse(localStorage.getItem("yummyCart")) || [];
@@ -65,9 +74,39 @@ function formatPrice(price) {
     });
 }
 
+function refreshMenuAvailability() {
+    document.querySelectorAll(".food-card").forEach(card => {
+        const button = card.querySelector(".add-button");
+        const details = card.querySelector(".food-info");
+        let status = details.querySelector(".stock-status");
+        if (!status) {
+            status = document.createElement("p");
+            status.className = "stock-status";
+            details.insertBefore(status, details.querySelector(".food-bottom"));
+        }
+
+        try {
+            const availability = window.YummyInventory.getCartAvailability([
+                { name: button.dataset.food, quantity: 1 }
+            ]);
+            button.disabled = availability.soldOutIngredients.length > 0;
+            status.textContent = button.disabled
+                ? `Uitverkocht: ${availability.soldOutIngredients.join(", ")}`
+                : availability.unavailableIngredients.length
+                    ? `${availability.unavailableIngredients.join(", ")} uitverkocht`
+                    : "";
+        } catch (error) {
+            button.disabled = true;
+            status.textContent = `Voorraad niet beschikbaar: ${error.message}`;
+        }
+    });
+}
+
 function saveCart() {
     localStorage.setItem("yummyCart", JSON.stringify(cart));
 }
+
+refreshMenuAvailability();
 
 document.querySelectorAll(".add-button").forEach(button => {
 
@@ -214,28 +253,47 @@ checkoutButton.addEventListener("click", function () {
         return;
     }
 
-    let orders = JSON.parse(localStorage.getItem("yummyOrders")) || [];
+    try {
+        if (!window.YummyBusinessHours.isOpenAt(new Date())) {
+            orderMessage.textContent = "Bestellen kan alleen tijdens openingstijden.";
+            updateOpeningStatus();
+            return;
+        }
+    } catch (error) {
+        orderMessage.textContent = `Openingstijden controleren is niet gelukt: ${error.message}`;
+        updateOpeningStatus();
+        return;
+    }
 
-    const newOrder = {
-        id: Date.now(),
-        products: cart,
-        total: cart.reduce((sum, item) => {
-            return sum + item.price * item.quantity;
-        }, 0),
-        status: "Nieuw",
-        date: new Date().toLocaleString("nl-NL")
-    };
+    let availability;
+    try {
+        availability = window.YummyInventory.getCartAvailability(cart);
+    } catch (error) {
+        orderMessage.textContent = `Bestellen is niet gelukt: ${error.message}`;
+        return;
+    }
 
-    orders.push(newOrder);
+    if (availability.soldOutIngredients.length) {
+        orderMessage.textContent =
+            `Bestellen niet mogelijk. Uitverkocht: ${availability.soldOutIngredients.join(", ")}.`;
+        refreshMenuAvailability();
+        return;
+    }
 
-    localStorage.setItem("yummyOrders", JSON.stringify(orders));
+    window.location.href = "checkout.html";
 
-    cart = [];
+});
 
-    saveCart();
-    renderCart();
-
-    orderMessage.textContent =
-        "Je bestelling is succesvol geplaatst!";
-
+window.addEventListener("storage", event => {
+    if (["yummyInventory", "yummyRecipes"].includes(event.key)) {
+        refreshMenuAvailability();
+    }
+    if (event.key === "yummyBusinessHours") {
+        updateOpeningStatus();
+    }
+    if (event.key === "yummyHolidayCalendar") {
+        holidayCalendarReady = true;
+        holidayCalendarError = null;
+        updateOpeningStatus();
+    }
 });

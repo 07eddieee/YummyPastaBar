@@ -50,6 +50,52 @@
 
             </form>
 
+            <p class="form-switch">
+                Nog geen account?
+                <button type="button" id="show-register">Maak een klantaccount</button>
+            </p>
+
+            <form id="register-form" hidden>
+                <h2>Maak een klantaccount</h2>
+                <p class="form-description">Registreer om in te loggen als klant.</p>
+
+                <label for="register-username">Gebruikersnaam</label>
+                <input
+                    type="text"
+                    id="register-username"
+                    placeholder="Kies een gebruikersnaam"
+                    minlength="3"
+                    autocomplete="username"
+                    required>
+
+                <label for="register-password">Wachtwoord</label>
+                <input
+                    type="password"
+                    id="register-password"
+                    placeholder="Minimaal 8 tekens"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required>
+
+                <label for="confirm-password">Herhaal wachtwoord</label>
+                <input
+                    type="password"
+                    id="confirm-password"
+                    placeholder="Herhaal je wachtwoord"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required>
+
+                <button type="submit">Account aanmaken</button>
+                <p id="register-error" class="error-message" role="alert"></p>
+                <p class="storage-note">Dit is een demo: je account wordt alleen in deze browser opgeslagen.</p>
+            </form>
+
+            <p class="form-switch" id="show-login-row" hidden>
+                Al een account?
+                <button type="button" id="show-login">Inloggen</button>
+            </p>
+
             <a href="index.html" class="back-link">
                 Terug naar de homepage
             </a>

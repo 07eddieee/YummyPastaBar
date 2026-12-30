@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afrekenen | Yummy Pasta</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/checkout.css">
+    <script src="js/inventory.js" defer></script>
+    <script src="js/business-hours.js" defer></script>
+    <script src="js/checkout.js" defer></script>
+</head>
+
+<body>
+    <header class="navbar checkout-navbar">
+        <a href="index.html" class="logo">Yummy<span>Pasta.</span></a>
+        <a href="index.html#winkelmandje" class="checkout-back-link">Terug naar je winkelmandje</a>
+    </header>
+
+    <main class="checkout-main">
+        <div class="checkout-heading">
+            <p class="subtitle">BIJNA KLAAR</p>
+            <h1>Afrekenen</h1>
+            <p>Vul je gegevens en bezorgadres in om je bestelling te plaatsen.</p>
+        </div>
+
+        <div class="checkout-layout">
+            <section class="checkout-card order-summary" aria-labelledby="summary-heading">
+                <h2 id="summary-heading">Jouw bestelling</h2>
+                <div id="checkout-items"></div>
+                <div class="checkout-total">
+                    <strong>Totaal</strong>
+                    <strong id="checkout-total">€ 0,00</strong>
+                </div>
+                <p id="checkout-status" role="status"></p>
+            </section>
+
+            <section class="checkout-card" aria-labelledby="details-heading">
+                <h2 id="details-heading">Contact- en bezorggegevens</h2>
+                <form id="checkout-form">
+                    <fieldset>
+                        <legend>Jouw gegevens</legend>
+                        <label for="customer-name">Volledige naam</label>
+                        <input id="customer-name" name="name" type="text" autocomplete="name" required>
+
+                        <label for="customer-email">E-mailadres</label>
+                        <input id="customer-email" name="email" type="email" autocomplete="email" required>
+
+                        <label for="customer-phone">Telefoonnummer</label>
+                        <input id="customer-phone" name="phone" type="tel" autocomplete="tel" required>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Bezorgadres</legend>
+                        <label for="delivery-street">Straat</label>
+                        <input id="delivery-street" name="street" type="text" autocomplete="address-line1" required>
+
+                        <label for="delivery-house-number">Huisnummer en toevoeging</label>
+                        <input id="delivery-house-number" name="houseNumber" type="text" autocomplete="address-line2" required>
+
+                        <div class="address-row">
+                            <div>
+                                <label for="delivery-postal-code">Postcode</label>
+                                <input id="delivery-postal-code" name="postalCode" type="text" autocomplete="postal-code" required>
+                            </div>
+                            <div>
+                                <label for="delivery-city">Plaats</label>
+                                <input id="delivery-city" name="city" type="text" autocomplete="address-level2" required>
+                            </div>
+                        </div>
+
+                        <label for="delivery-addition">Bezorginstructies <span>(optioneel)</span></label>
+                        <textarea id="delivery-addition" name="addition" rows="3" placeholder="Bijvoorbeeld: bel aan bij de achterdeur"></textarea>
+                    </fieldset>
+
+                    <p id="checkout-message" role="alert"></p>
+                    <button id="place-order-button" class="primary-button" type="submit">Bestelling plaatsen</button>
+                </form>
+
+                <div id="checkout-success" class="checkout-success" role="status" hidden>
+                    <h2>Bedankt voor je bestelling!</h2>
+                    <p id="success-order-number"></p>
+                    <a href="index.html" class="primary-button">Terug naar de homepage</a>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+
+</html>

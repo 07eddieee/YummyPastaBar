@@ -47,6 +47,11 @@ a {
     color: #292929;
 }
 
+.auth-card h2 {
+    margin-top: 25px;
+    color: #292929;
+}
+
 .auth-card > p {
     color: #777;
     margin-bottom: 25px;
@@ -102,4 +107,35 @@ a {
     color: #c62828;
     margin-top: 12px;
     font-size: 14px;
+}
+
+.form-switch {
+    margin-top: 18px;
+    text-align: center;
+    color: #777;
+}
+
+.form-switch button {
+    width: auto;
+    padding: 0;
+    margin: 0;
+    background: none;
+    color: #d95d20;
+    font-size: inherit;
+}
+
+.form-switch button:hover {
+    background: none;
+    text-decoration: underline;
+}
+
+.form-description,
+.storage-note {
+    margin-top: 8px;
+    color: #777;
+    font-size: 14px;
+}
+
+.storage-note {
+    line-height: 1.4;
 }
